@@ -40,7 +40,9 @@ The three illustrations are 1200x800 (3:2) WebP with 640px variants, in `src/ass
 
 ## Sections (full-palette fields)
 
-- Nav: sand, hairline border, ink text; below 760px links collapse into a Menu disclosure (`aria-expanded`, closes on link click and Escape). Ink Resume button.
+- View switch: outlined two-part control at the far right of the nav, on both pages, linking Human (`/`) and Agent (`/agent/`); the current one is ink with cream text. `index.html` also holds a plain copy inside `#root`, which React replaces, so it works without JavaScript.
+- Agent page (`/agent/`): one sand column of plain text with no illustrations or motion, rendered from `content.js` at build time by `src/agentPage.js`.
+- Nav: sand, hairline border, ink text; below 1000px links collapse into a Menu disclosure (`aria-expanded`, closes on link click and Escape). Ink Resume button, which moves into the menu below 640px.
 - Hero: cobalt. Cream name and lede, cream filled "See the work", cream outlined "Download resume". Letters hop and tint ochre or sand on hover.
 - Ticker: ink band, cream text, ochre, terracotta, orange and teal marks; scrolls 40s per loop, pauses on hover, no button; the duplicate track is `aria-hidden`.
 - Work: sand. Cards in cobalt, teal, terracotta, brown with cream text, ochre corner marks (square turns, circle pops, quarter turns, half flips), native `<details>`, cream outlined chips and GitHub button.
@@ -75,7 +77,7 @@ Hover and drift apply only under `(hover: hover) and (pointer: fine)`; touch kee
 
 ## Browser surfaces
 
-- Cursor: a native CSS image set in an inline `<style>` in `index.html`: a 27px `--ochre` circle with a 1.5px ink ring, 48px over `a`, `button`, `summary`, `label`, `[role=button]`; mouse only.
+- Cursor: a native CSS image set in an inline `<style>` in `index.html`: a 27px `--ochre` circle with a 1.5px ink ring, mouse only. Over `a`, `button`, `summary`, `label`, `[role=button]`, `.cursor-lens` (a 48px disc in `App.jsx`) replaces it and inverts what is under it, so the text stays readable. Before the first mouse move, and after touch or pen input, those show a plain 48px ochre circle.
 - Scrollbar hidden (`scrollbar-width: none`, `::-webkit-scrollbar`); the page still scrolls.
 - Selection: terracotta with cream text. Focus ring 3px, offset 3px: ink on sand, cream on cobalt, night, sea, ink and cards.
 - Buttons: 44px minimum height, 2px border, 4px radius, press scale 0.97.

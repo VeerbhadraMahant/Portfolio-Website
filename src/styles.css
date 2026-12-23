@@ -1,3 +1,9 @@
+@import '@fontsource/bricolage-grotesque/400.css';
+@import '@fontsource/bricolage-grotesque/500.css';
+@import '@fontsource/bricolage-grotesque/600.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/bricolage-grotesque/800.css';
+
 :root {
   color-scheme: light;
   --sand: #EDDCB1;
@@ -209,6 +215,55 @@ a {
   }
 }
 
+/* Human / Agent switch and the plain page at /agent/ */
+
+.view-switch {
+  display: flex;
+  flex-shrink: 0;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.view-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-switch a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.agent-page {
+  max-width: 52rem;
+  padding-block: 2.5rem 4rem;
+  overflow-wrap: anywhere;
+}
+
+.agent-page h1 {
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+.agent-page h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.75rem;
+}
+
+.agent-page h3 {
+  margin: 1.5rem 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.agent-page ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
 /* Nav */
 
 .nav {
@@ -294,7 +349,37 @@ a {
   border-bottom-color: var(--ink);
 }
 
-@media (min-width: 760px) {
+/* Phones: Resume moves into the menu to make room for the view switch. */
+@media (max-width: 639px) {
+  .nav-resume {
+    display: none;
+  }
+
+  .nav-bar {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .nav-toggle {
+    padding-inline: 0.6rem;
+  }
+
+  .view-switch a {
+    padding-inline: 0.4rem;
+  }
+
+  .nav-links {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .nav-resume-item {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
   .nav-toggle {
     display: none;
   }
@@ -1322,4 +1407,38 @@ footer[id] {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* White + difference inverts whatever is under the disc. */
+.cursor-lens {
+  position: fixed;
+  left: -24px;
+  top: -24px;
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  forced-color-adjust: none;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  visibility: hidden;
+  scale: 0.56;
+}
+
+.cursor-lens.on {
+  visibility: visible;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-lens.on {
+    transition: scale 0.15s ease-out;
+  }
+}
+
+@media print {
+  .cursor-lens {
+    display: none;
+  }
 }

@@ -8,11 +8,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1A577D" />
 
-  <!-- Yellow circle cursor (27px, 48px over links). Native cursor image: shows on first paint, no JS, no lag. Mouse only. -->
+  <!-- Yellow circle cursor (27px). Native cursor image: shows on first paint, no JS, no lag. Mouse only. -->
   <style>
     @media (hover: hover) and (pointer: fine) {
       html, html * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='12.75' fill='%23EFBE78' stroke='%2326211F' stroke-width='1.5'/%3E%3C/svg%3E") 15 15, auto !important; }
       html :is(a, button, summary, label, [role='button']), html :is(a, button, summary, label, [role='button']) * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Ccircle cx='26' cy='26' r='23.5' fill='%23EFBE78' stroke='%2326211F' stroke-width='1.5'/%3E%3C/svg%3E") 26 26, pointer !important; }
+      /* Once the mouse moves, .cursor-lens in App.jsx draws the large circle instead. */
+      html.has-lens :is(a, button, summary, label, [role='button']), html.has-lens :is(a, button, summary, label, [role='button']) * { cursor: none !important; }
     }
   </style>
 
@@ -28,10 +30,22 @@
     content="Four shipped projects with measured results, two hackathon wins, and a 50-member technical team led. Software developer in Pune." />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://veerbhadra-mahant.me/" />
+  <link rel="alternate" type="text/html" href="https://veerbhadra-mahant.me/agent/" title="Information for AI agents" />
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- React replaces this with the full nav; it stays for agents that do not run JavaScript. -->
+    <header class="nav">
+      <div class="nav-bar">
+        <a class="nav-name" href="/">Veerbhadra Mahant</a>
+        <nav class="view-switch" aria-label="View this site as">
+          <a href="/" aria-current="page">Human</a>
+          <a href="/agent/">Agent</a>
+        </nav>
+      </div>
+    </header>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 
