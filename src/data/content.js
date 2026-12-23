@@ -1,4 +1,4 @@
-// Single source of truth: every claim below comes from the resume PDF.
+// Single source of truth: every claim below comes from the resume PDF, except the ML skills group (owner-supplied).
 
 export const person = {
   name: ['Veerbhadra', 'Mahant'],
@@ -130,11 +130,11 @@ export const recognition = [
     note: 'Only team to ship a fully deployed app with a live backend in 3 hours.',
   },
   {
-    place: 'Finalist',
+    place: '1st Runner-up',
     title: 'Health-a-thon 2026',
     org: 'Koita Foundation and IIT Bombay',
-    when: '2026',
-    note: 'Top 30 of 450+ teams; built Matrusetu for OB-GYN clinics.',
+    when: 'Nov 2026',
+    note: '1st Runner-up (₹2,50,000), Track 01 Maternal & Child Health, from 4,500+ registrations and 150 build-sprint teams; built Matrusetu for OB-GYN clinics.',
   },
   {
     place: 'Finalist',
@@ -155,6 +155,10 @@ export const skills = [
   {
     group: 'Testing and DevOps',
     items: ['pytest', 'Vitest', 'Playwright', 'Locust', 'Docker', 'GitHub Actions (CI)', 'Cloudflare Workers', 'Vercel', 'Git'],
+  },
+  {
+    group: 'ML and computer vision',
+    items: ['PyTorch', 'Hugging Face', 'OpenCV', 'ONNX Runtime (INT8 quantization)', 'scikit-learn'],
   },
 ]
 

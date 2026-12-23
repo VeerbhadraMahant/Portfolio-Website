@@ -47,7 +47,7 @@ The three illustrations are 1200x800 (3:2) WebP with 640px variants, in `src/ass
 - Ticker: ink band, cream text, ochre, terracotta, orange and teal marks; scrolls 40s per loop, pauses on hover, no button; the duplicate track is `aria-hidden`.
 - Work: sand. Cards in cobalt, teal, terracotta, brown with cream text, ochre corner marks (square turns, circle pops, quarter turns, half flips), native `<details>`, cream outlined chips and GitHub button.
 - Experience: sand; date column, role with a square marker, bullets; campus plate.
-- Activities (`#recognition`): ochre. Tiles on sand-2 with ink text; first prize is a terracotta circle that breathes on screen, finalist an ink outline; crown plate.
+- Activities (`#recognition`): ochre. Tiles on sand-2 with ink text; first prize is a terracotta circle that breathes on screen, runner-up and finalist an ink outline; crown plate.
 - Skills (`#skills`, "Tools"): night field with Letter Glitch. Group names and chips in cream, chips outlined cream on a solid night fill; hover fills with the group colour (ochre, orange, grass, sand) and ink text. Education sits on a sand plate.
 - Contact: sea. Cream text, copy-email burst of 11 flat shapes (ochre, orange, cream, sand), glasses plate.
 
