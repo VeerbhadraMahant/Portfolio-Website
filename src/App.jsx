@@ -462,7 +462,7 @@ function Recognition() {
                 <svg className={`win-mark${first ? ' first' : ''}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                   <circle cx="20" cy="20" r="17" />
                 </svg>
-                <p className="win-place">{first ? 'First prize' : 'Finalist'}</p>
+                <p className="win-place">{first ? 'First prize' : r.place}</p>
                 <h3>{r.title}</h3>
                 <p className="muted">
                   {r.org}, {r.when}

@@ -36,7 +36,7 @@ Name: Veerbhadra Mahant. Domain: veerbhadra-mahant.me. Four illustrations suppli
 
 ## Evidence on Hand
 
-Resume figures are the only claims allowed: BHSSYEN internship (two terms), four projects (Loanloop, Fee-nance, Matrusetu, Freightsight) with GitHub links, four achievements (Synapse 1.0 and AiMSA x GfG Web Sprint wins; Health-a-thon 2026 and International Innovation Challenge 3.0 finals), three leadership roles at MLSC and the International Relations Cell. No screenshots, demos, testimonials or live URLs of the projects were supplied; none may be fabricated.
+Resume figures are the only claims allowed, plus the owner-supplied ML and computer vision skills group: BHSSYEN internship (two terms), four projects (Loanloop, Fee-nance, Matrusetu, Freightsight) with GitHub links, four achievements (Synapse 1.0 and AiMSA x GfG Web Sprint wins; Health-a-thon 2026 1st Runner-up; International Innovation Challenge 3.0 final), three leadership roles at MLSC and the International Relations Cell. No screenshots, demos, testimonials or live URLs of the projects were supplied; none may be fabricated.
 
 ## Product Principles
 
