@@ -77,7 +77,7 @@ Hover and drift apply only under `(hover: hover) and (pointer: fine)`; touch kee
 
 ## Browser surfaces
 
-- Cursor: a native CSS image set in an inline `<style>` in `index.html`: a 27px `--ochre` circle with a 1.5px ink ring, 48px over `a`, `button`, `summary`, `label`, `[role=button]`; mouse only.
+- Cursor: a native CSS image set in an inline `<style>` in `index.html`: a 27px `--ochre` circle with a 1.5px ink ring, mouse only. Over `a`, `button`, `summary`, `label`, `[role=button]`, `.cursor-lens` (a 48px disc in `App.jsx`) replaces it and inverts what is under it, so the text stays readable. Before the first mouse move, and after touch or pen input, those show a plain 48px ochre circle.
 - Scrollbar hidden (`scrollbar-width: none`, `::-webkit-scrollbar`); the page still scrolls.
 - Selection: terracotta with cream text. Focus ring 3px, offset 3px: ink on sand, cream on cobalt, night, sea, ink and cards.
 - Buttons: 44px minimum height, 2px border, 4px radius, press scale 0.97.

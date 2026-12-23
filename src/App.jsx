@@ -96,6 +96,36 @@ function useDrift(ref) {
   }, [ref])
 }
 
+// Over links and buttons this disc replaces the native cursor, because a cursor image cannot invert what is under it.
+function CursorLens() {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!matchMedia(FINE).matches) return undefined
+    const el = ref.current
+    const root = document.documentElement
+    const move = (e) => {
+      const mouse = e.pointerType === 'mouse'
+      root.classList.toggle('has-lens', mouse)
+      el.style.translate = `${e.clientX}px ${e.clientY}px`
+      el.classList.toggle('on', mouse && !!e.target.closest("a, button, summary, label, [role='button']"))
+    }
+    const hide = () => el.classList.remove('on')
+    // pointerover also fires when scrolling moves a link under a still mouse.
+    addEventListener('pointermove', move, { passive: true })
+    addEventListener('pointerover', move, { passive: true })
+    root.addEventListener('pointerleave', hide)
+    addEventListener('pointercancel', hide)
+    return () => {
+      removeEventListener('pointermove', move)
+      removeEventListener('pointerover', move)
+      root.removeEventListener('pointerleave', hide)
+      removeEventListener('pointercancel', hide)
+      root.classList.remove('has-lens')
+    }
+  }, [])
+  return <div ref={ref} className="cursor-lens" aria-hidden="true" />
+}
+
 function Shape({ kind, className, style }) {
   return (
     <svg className={className} style={style} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -618,6 +648,7 @@ export default function App() {
         <Skills />
       </main>
       <Contact />
+      <CursorLens />
     </>
   )
 }
