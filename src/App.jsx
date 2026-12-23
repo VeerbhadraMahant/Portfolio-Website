@@ -198,11 +198,22 @@ function Nav() {
                 </a>
               </li>
             ))}
+            <li className="nav-resume-item">
+              <a href={person.resume} download onClick={() => setOpen(false)}>
+                Resume
+              </a>
+            </li>
           </ul>
         </nav>
-        <a className="btn btn-solid" href={person.resume} download>
+        <a className="btn btn-solid nav-resume" href={person.resume} download>
           Resume
         </a>
+        <nav className="view-switch" aria-label="View this site as">
+          <a href="/" aria-current="page">
+            Human
+          </a>
+          <a href="/agent/">Agent</a>
+        </nav>
       </div>
     </header>
   )

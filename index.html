@@ -32,12 +32,18 @@
 </head>
 
 <body>
-  <!-- Outside #root so agents that do not run JavaScript still find the link. -->
-  <nav class="view-switch" aria-label="View this site as">
-    <a href="/" aria-current="page">Human</a>
-    <a href="/agent/">Agent</a>
-  </nav>
-  <div id="root"></div>
+  <div id="root">
+    <!-- React replaces this with the full nav; it stays for agents that do not run JavaScript. -->
+    <header class="nav">
+      <div class="nav-bar">
+        <a class="nav-name" href="/">Veerbhadra Mahant</a>
+        <nav class="view-switch" aria-label="View this site as">
+          <a href="/" aria-current="page">Human</a>
+          <a href="/agent/">Agent</a>
+        </nav>
+      </div>
+    </header>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

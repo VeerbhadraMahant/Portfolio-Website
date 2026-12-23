@@ -219,33 +219,23 @@ a {
 
 .view-switch {
   display: flex;
-  justify-content: center;
-  background: var(--ink);
-  color: var(--cream);
+  flex-shrink: 0;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
 }
 
 .view-switch a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 6rem;
   min-height: 44px;
+  padding-inline: 0.75rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .view-switch a[aria-current='page'] {
-  background: var(--ochre);
-  color: var(--ink);
-}
-
-.view-switch a:focus-visible {
-  outline-color: var(--cream);
-  outline-offset: -6px;
-}
-
-.view-switch a[aria-current='page']:focus-visible {
-  outline-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
 }
 
 .agent-page {
@@ -359,7 +349,37 @@ a {
   border-bottom-color: var(--ink);
 }
 
-@media (min-width: 760px) {
+/* Phones: Resume moves into the menu to make room for the view switch. */
+@media (max-width: 639px) {
+  .nav-resume {
+    display: none;
+  }
+
+  .nav-bar {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .nav-toggle {
+    padding-inline: 0.6rem;
+  }
+
+  .view-switch a {
+    padding-inline: 0.4rem;
+  }
+
+  .nav-links {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .nav-resume-item {
+    display: none;
+  }
+}
+
+@media (min-width: 1000px) {
   .nav-toggle {
     display: none;
   }
