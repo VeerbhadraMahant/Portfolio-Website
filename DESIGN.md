@@ -40,6 +40,8 @@ The three illustrations are 1200x800 (3:2) WebP with 640px variants, in `src/ass
 
 ## Sections (full-palette fields)
 
+- View switch: ink strip above the nav with two links, Human (`/`) and Agent (`/agent/`); the current one is ochre with ink text. It is plain HTML in `index.html`, outside `#root`, so it works without JavaScript.
+- Agent page (`/agent/`): one sand column of plain text with no illustrations or motion, rendered from `content.js` at build time by `src/agentPage.js`.
 - Nav: sand, hairline border, ink text; below 760px links collapse into a Menu disclosure (`aria-expanded`, closes on link click and Escape). Ink Resume button.
 - Hero: cobalt. Cream name and lede, cream filled "See the work", cream outlined "Download resume". Letters hop and tint ochre or sand on hover.
 - Ticker: ink band, cream text, ochre, terracotta, orange and teal marks; scrolls 40s per loop, pauses on hover, no button; the duplicate track is `aria-hidden`.

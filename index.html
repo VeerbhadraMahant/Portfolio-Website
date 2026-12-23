@@ -28,9 +28,15 @@
     content="Four shipped projects with measured results, two hackathon wins, and a 50-member technical team led. Software developer in Pune." />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://veerbhadra-mahant.me/" />
+  <link rel="alternate" type="text/html" href="https://veerbhadra-mahant.me/agent/" title="Information for AI agents" />
 </head>
 
 <body>
+  <!-- Outside #root so agents that do not run JavaScript still find the link. -->
+  <nav class="view-switch" aria-label="View this site as">
+    <a href="/" aria-current="page">Human</a>
+    <a href="/agent/">Agent</a>
+  </nav>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
