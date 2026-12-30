@@ -21,6 +21,8 @@ import SectionBg from './components/SectionBg.jsx'
 import GitHub from './components/GitHub.jsx'
 import Koi from './components/Koi.jsx'
 import TechScenes from './components/TechScenes.jsx'
+import SiteMotion from './motion/SiteMotion.jsx'
+import { MergeArt, MiniArt, Orbit, ProjectArt, Seam } from './motion/Art.jsx'
 
 const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
 const PatternWaves = lazy(() => import('./components/backgrounds/PatternWaves/PatternWaves.jsx'))
@@ -182,6 +184,7 @@ function HeroPortrait() {
         />
       </button>
       <Shape kind="circle" className="portrait-shape portrait-sun" />
+      <Orbit words={['agents', 'APIs', 'models', 'tests']} />
     </figure>
   )
 }
@@ -345,6 +348,7 @@ function Work() {
                 <p className="card-headline">{p.headline}</p>
                 <p className="card-sub">{p.subtitle}</p>
                 <p className="card-result">{p.result}</p>
+                <ProjectArt id={p.id} />
                 <details>
                   <summary>How it works</summary>
                   <div className="details-body">
@@ -371,6 +375,7 @@ function Work() {
         <ul className="tiles">
           {moreProjects.map((p) => (
             <li key={p.name} className="tile">
+              <MiniArt name={p.name} />
               <h4>
                 <a href={p.repo} target="_blank" rel="noreferrer">
                   {p.name}
@@ -408,6 +413,7 @@ function OpenSource() {
                 </a>
               </h3>
               <p>{o.what}</p>
+              <MergeArt delay={i * 0.5} />
             </li>
           ))}
         </ul>
@@ -691,15 +697,23 @@ export default function App() {
       <main>
         <Hero />
         <Ticker />
+        <Seam kind="circuit" />
         <TechScenes />
+        <Seam kind="belt" />
         <Work />
+        <Seam kind="wave" />
         <OpenSource />
         <GitHub />
+        <Seam kind="bits" />
         <Experience />
+        <Seam kind="circuit" />
         <Recognition />
+        <Seam kind="belt" />
         <Skills />
+        <Seam kind="wave" />
       </main>
       <Contact />
+      <SiteMotion />
       <Koi />
       <CursorLens />
     </>

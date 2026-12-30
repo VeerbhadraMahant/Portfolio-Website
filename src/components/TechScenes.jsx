@@ -1,29 +1,8 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
-
-// Hand-drawn animated scenes. CSS and SVG animations run only while a scene is on screen,
-// and not at all for people who prefer reduced motion.
-const Still = createContext(false)
-
+// Hand-drawn animated scenes. SiteMotion runs them only while they are on screen.
 function Scene({ title, text, label, viewBox = '0 0 360 260', wide, children }) {
-  const ref = useRef(null)
-  const still = useContext(Still)
-  useEffect(() => {
-    const el = ref.current
-    const svg = el.querySelector('svg')
-    svg.pauseAnimations()
-    el.classList.remove('playing')
-    if (still || matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const io = new IntersectionObserver(([e]) => {
-      el.classList.toggle('playing', e.isIntersecting)
-      if (e.isIntersecting) svg.unpauseAnimations()
-      else svg.pauseAnimations()
-    })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [still])
+  // The wide scene scrolls sideways on phones, so it has to be reachable by keyboard.
   return (
-    // The wide scene scrolls sideways on phones, so it has to be reachable by keyboard.
-    <figure ref={ref} className={`scene${wide ? ' scene-wide' : ''}`} tabIndex={wide ? 0 : undefined}>
+    <figure data-anim className={`scene${wide ? ' scene-wide' : ''}`} tabIndex={wide ? 0 : undefined}>
       <svg viewBox={viewBox} role="img" aria-label={label}>
         {children}
       </svg>
@@ -237,24 +216,18 @@ function Terminal() {
 }
 
 export default function TechScenes() {
-  const [still, setStill] = useState(false)
   return (
     <section className="section craft" id="craft" aria-labelledby="craft-h">
       <div className="wrap">
         <h2 id="craft-h" className="title">
           What I build
         </h2>
-        <button type="button" className="btn btn-light scene-pause" onClick={() => setStill((v) => !v)}>
-          {still ? 'Play animations' : 'Pause animations'}
-        </button>
-        <Still value={still}>
-          <div className="scenes">
-            <Agent />
-            <System />
-            <Model />
-            <Terminal />
-          </div>
-        </Still>
+        <div className="scenes">
+          <Agent />
+          <System />
+          <Model />
+          <Terminal />
+        </div>
       </div>
     </section>
   )

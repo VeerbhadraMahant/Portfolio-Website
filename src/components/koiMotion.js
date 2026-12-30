@@ -10,6 +10,10 @@ export function makeKoi(x, y) {
   return { heading: 0, speed: 20, phase: 0, spine: Array.from({ length: NODES }, (_, i) => ({ x: x - i * GAP, y })) }
 }
 
+// Whether a point is on the koi's body, with a few pixels to spare for the fins.
+export const touches = (koi, point) =>
+  !!point && koi.spine.some((n, i) => Math.hypot(point.x - n.x, point.y - n.y) < (i < 12 ? 8 : 5))
+
 export function swim(koi, target, dt) {
   const head = koi.spine[0]
   const dx = target.x - head.x

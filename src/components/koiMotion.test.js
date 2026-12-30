@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { GAP, makeKoi, swim } from './koiMotion.js'
+import { GAP, makeKoi, swim, touches } from './koiMotion.js'
 
 const run = (koi, target, seconds) => {
   let closest = Infinity
@@ -23,4 +23,11 @@ test('the spine never stretches or breaks', () => {
   const koi = makeKoi(0, 0)
   run(koi, { x: -50, y: 80 }, 3)
   koi.spine.slice(1).forEach((n, i) => assert.ok(Math.abs(Math.hypot(n.x - koi.spine[i].x, n.y - koi.spine[i].y) - GAP) < 1e-6))
+})
+
+test('a point counts as touching only on the body', () => {
+  const koi = makeKoi(100, 100)
+  assert.ok(touches(koi, { x: 100, y: 104 }))
+  assert.ok(!touches(koi, { x: 100, y: 130 }))
+  assert.ok(!touches(koi, null))
 })

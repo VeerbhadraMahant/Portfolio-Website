@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { makeKoi, swim, NODES } from './koiMotion.js'
+import { useEffect, useRef } from 'react'
+import { makeKoi, swim, touches, NODES } from './koiMotion.js'
 
 // A pixel koi in the colours of the one on the GitHub profile (drawn there by git-koi), swimming after the cursor.
 const INK = '#181425'
@@ -84,11 +84,10 @@ function draw(ctx, koi) {
 }
 
 export default function Koi() {
-  const [on, setOn] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const ref = useRef(null)
 
   useEffect(() => {
-    if (!on) return undefined
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const PX = innerWidth < 700 ? 2 : 3 // screen pixels per koi pixel
@@ -96,8 +95,10 @@ export default function Koi() {
     const target = { x: innerWidth / PX / 2, y: innerHeight / PX / 2 }
     let seen = -Infinity // when the pointer last moved
     let roam = 0
+    let pointer = null // where the cursor is now, in koi pixels
     let last = performance.now()
     let raf = 0
+    let scrolled = scrollY
     const size = () => {
       canvas.width = Math.ceil(innerWidth / PX)
       canvas.height = Math.ceil(innerHeight / PX)
@@ -108,7 +109,12 @@ export default function Koi() {
     const chase = (e) => {
       target.x = e.clientX / PX
       target.y = e.clientY / PX
+      pointer = { x: target.x, y: target.y }
       seen = performance.now()
+    }
+    // A lifted finger or a cursor that left the window is no longer on the koi.
+    const leave = (e) => {
+      if (e.type === 'pointerleave' || e.pointerType !== 'mouse') pointer = null
     }
     const frame = (now) => {
       const dt = Math.min(0.05, (now - last) / 1000)
@@ -119,30 +125,37 @@ export default function Koi() {
         target.y = (0.1 + Math.random() * 0.8) * canvas.height
         roam = now + 4000
       }
+      // The koi is in the page's water: scrolling carries it along, and it swims back to the cursor.
+      const drag = (scrollY - scrolled) / PX
+      scrolled = scrollY
+      // A long jump leaves it just past the edge, not screens away.
+      const head = koi.spine[0].y - drag
+      const shift = Math.max(-40, Math.min(canvas.height + 40, head)) - koi.spine[0].y
+      for (const node of koi.spine) node.y += shift
       swim(koi, target, dt)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       draw(ctx, koi)
+      canvas.style.filter = touches(koi, pointer) ? 'invert(1)' : ''
       raf = requestAnimationFrame(frame)
     }
     size()
     addEventListener('resize', size)
     addEventListener('pointermove', chase, { passive: true })
     addEventListener('pointerdown', chase, { passive: true })
+    addEventListener('pointerup', leave, { passive: true })
+    addEventListener('pointercancel', leave, { passive: true })
+    document.documentElement.addEventListener('pointerleave', leave)
     raf = requestAnimationFrame(frame)
     return () => {
       removeEventListener('resize', size)
       removeEventListener('pointermove', chase)
       removeEventListener('pointerdown', chase)
+      removeEventListener('pointerup', leave)
+      removeEventListener('pointercancel', leave)
+      document.documentElement.removeEventListener('pointerleave', leave)
       cancelAnimationFrame(raf)
     }
-  }, [on])
+  }, [])
 
-  return (
-    <>
-      {on && <canvas ref={ref} className="koi" aria-hidden="true" />}
-      <button type="button" className="koi-toggle" onClick={() => setOn((v) => !v)}>
-        {on ? 'Rest the koi' : 'Release the koi'}
-      </button>
-    </>
-  )
+  return <canvas ref={ref} className="koi" aria-hidden="true" />
 }

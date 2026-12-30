@@ -37,12 +37,12 @@ function Calendar({ days, total }) {
   }, [days])
   return (
     <div ref={scroller} className="gh-scroll" tabIndex={0} role="region" aria-label="Contribution map, scrolls sideways">
-      <div className="gh-map" role="img" aria-label={`Contribution map: ${count(total)} contributions in the last year.`}>
+      <div className="gh-map gh-wave" data-anim role="img" aria-label={`Contribution map: ${count(total)} contributions in the last year.`}>
         {days.map(([date, n, level], i) => (
           <span
             key={date}
             className={`gh-day gh-l${level}`}
-            style={i === 0 ? { gridRowStart: lead + 1 } : undefined}
+            style={{ '--col': Math.floor((i + lead) / 7), gridRowStart: i === 0 ? lead + 1 : undefined }}
             title={`${n} on ${nice(date)}`}
           />
         ))}
@@ -61,7 +61,7 @@ function Line({ series }) {
   const total = series.reduce((sum, [, n]) => sum + n, 0)
   const peak = series.findIndex(([, n]) => n === top)
   return (
-    <figure className="gh-panel gh-wide">
+    <figure className="gh-panel gh-wide" data-anim>
       <figcaption>
         <h3>Commits, day by day</h3>
         <span>
@@ -70,7 +70,7 @@ function Line({ series }) {
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Commits per day for ${series.length} days, ${count(total)} in total, most ${top} on ${nice(series[peak][0])}.`}>
         <path className="gh-area" d={`${path}L${points.at(-1)[0]} ${H - 28}L${points[0][0]} ${H - 28}Z`} />
-        <path className="gh-line" d={path} />
+        <path className="gh-line" d={path} pathLength="1" />
         {points.map(([x, y], i) => (
           <circle key={series[i][0]} className="gh-dot" cx={x} cy={y} r="3">
             <title>{`${series[i][1]} on ${nice(series[i][0])}`}</title>
@@ -88,6 +88,33 @@ function Line({ series }) {
       </svg>
     </figure>
   )
+}
+
+// Counts up from zero the first time it is seen.
+function Count({ to }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let raf = 0
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      const start = performance.now()
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 1400)
+        el.firstChild.nodeValue = count(Math.round(to * (1 - (1 - t) ** 3)))
+        if (t < 1) raf = requestAnimationFrame(step)
+      }
+      raf = requestAnimationFrame(step)
+    })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [to])
+  return <strong ref={ref}>{count(to)}</strong>
 }
 
 export default function GitHub() {
@@ -109,7 +136,7 @@ export default function GitHub() {
         <ul className="gh-stats">
           {stats.map(([label, value]) => (
             <li key={label}>
-              <strong>{count(value)}</strong>
+              <Count to={value} />
               <span>{label}</span>
             </li>
           ))}
@@ -121,7 +148,7 @@ export default function GitHub() {
         <div className="gh-two">
           <div className="gh-panel">
             <h3>What I write</h3>
-            <ul className="gh-langs">
+            <ul className="gh-langs" data-anim>
               {data.languages.map(([name, share]) => (
                 <li key={name}>
                   <span>{name}</span>
