@@ -114,7 +114,7 @@
 }
 
 /* The scroll trace */
-.rail { position: fixed; z-index: 4; top: 14vh; bottom: 10vh; left: max(0.6rem, calc((100vw - 72rem) / 2 - 3.5rem)); width: 24px; pointer-events: none; display: none; }
+.rail { position: fixed; z-index: 4; top: 14vh; bottom: 10vh; left: 0.35rem; width: 24px; pointer-events: none; display: none; }
 @media (min-width: 1200px) { .rail { display: block; } }
 .rail-line { position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--ochre); box-shadow: 0 0 0 1px var(--ink); }
 .rail-stop { position: absolute; left: 6px; width: 12px; height: 12px; margin-top: -6px; background: var(--cream); border: 2px solid var(--ink); border-radius: 50%; transition: transform 200ms ease-out, background-color 200ms; }

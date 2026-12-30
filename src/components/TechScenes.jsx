@@ -23,49 +23,42 @@ const Packet = ({ d, dur, begin = 0, r = 5, fill = 'var(--ochre)', square }) => 
   </g>
 )
 
-const TOOLS = [
-  ['search', 62, 52],
-  ['code', 298, 52],
-  ['db', 62, 208],
-  ['browser', 298, 208],
+// One agent run as a trace: [span, start, length, depth, colour], positions in drawing units.
+const SPANS = [
+  ['agent.run', 0, 224, 0, 'var(--cream)'],
+  ['llm.plan', 4, 40, 1, 'var(--ochre)'],
+  ['retrieve', 46, 30, 1, 'var(--teal)'],
+  ['tool.search', 78, 26, 2, 'var(--grass)'],
+  ['tool.tests', 106, 50, 2, 'var(--terracotta)'],
+  ['llm.fix', 158, 30, 1, 'var(--ochre)'],
+  ['tool.tests', 190, 34, 2, 'var(--grass)'],
 ]
 
 function Agent() {
   return (
     <Scene
       title="Agentic engineering"
-      text="Plan, call a tool, check the answer, go again."
-      label="A robot at the centre of an agent loop, sending work to search, code, database and browser tools."
+      text="Every plan, tool call and retry, traced."
+      label="A trace of one agent run: planning, retrieval, tool calls, a fix and a second test run."
     >
-      <circle className="sv-spin" cx="180" cy="130" r="74" fill="none" stroke="var(--teal)" strokeWidth="10" strokeDasharray="70 46" />
-      {TOOLS.map(([name, x, y], i) => {
-        const d = `M180 130L${x} ${y}`
+      <clipPath id="trace-reveal">
+        <rect className="sv-reveal" x="112" y="0" width="232" height="260" />
+      </clipPath>
+      {[112, 168, 224, 280, 336].map((x) => (
+        <path key={x} d={`M${x} 22V244`} stroke="var(--cream)" opacity=".15" />
+      ))}
+      {SPANS.map(([name, start, length, depth, fill], i) => {
+        const y = 30 + i * 31
         return (
-          <g key={name}>
-            <path className="sv-flow" d={d} stroke="var(--cream)" strokeWidth="2" opacity=".45" />
-            <Packet d={d} dur={2.4} begin={i * 0.6} />
-            <Packet d={`M${x} ${y}L180 130`} dur={2.4} begin={i * 0.6 + 1.2} fill="var(--grass)" square r={4} />
-            <g className="sv-blink" style={{ animationDelay: `${i * 0.6 + 0.9}s` }}>
-              <rect x={x - 38} y={y - 18} width="76" height="36" rx="4" fill="var(--sand)" stroke="var(--ink)" strokeWidth="3" />
-              <text x={x} y={y + 5} textAnchor="middle">
-                {name}
-              </text>
-            </g>
+          <g key={i}>
+            <text className="sv-mono" x={10 + depth * 9} y={y + 11}>
+              {name}
+            </text>
+            <rect x={112 + start} y={y} width={length} height="15" rx="2" fill={fill} clipPath="url(#trace-reveal)" />
           </g>
         )
       })}
-      <g className="sv-bob">
-        <path d="M180 80V92" stroke="var(--cream)" strokeWidth="4" />
-        <circle className="sv-blink" cx="180" cy="78" r="6" fill="var(--orange)" />
-        <rect x="140" y="92" width="80" height="70" rx="14" fill="var(--terracotta)" stroke="var(--ink)" strokeWidth="4" />
-        <g className="sv-eyes">
-          <circle cx="164" cy="122" r="9" fill="var(--cream)" />
-          <circle cx="196" cy="122" r="9" fill="var(--cream)" />
-          <circle className="sv-look" cx="164" cy="122" r="4" fill="var(--ink)" />
-          <circle className="sv-look" cx="196" cy="122" r="4" fill="var(--ink)" />
-        </g>
-        <path d="M162 146Q180 156 198 146" fill="none" stroke="var(--cream)" strokeWidth="4" strokeLinecap="round" />
-      </g>
+      <path className="sv-head" d="M112 18V248" stroke="var(--orange)" strokeWidth="2" />
     </Scene>
   )
 }
@@ -180,37 +173,51 @@ function Model() {
   )
 }
 
-const TRACE = [
-  ['var(--ochre)', '> agent run "fix the failing checkout test"'],
-  ['var(--cream)', 'plan    read the test, find the handler, reproduce'],
-  ['var(--grass)', 'tool    search_repo("checkout")   4 files'],
-  ['var(--grass)', 'tool    run_tests()              1 failed'],
-  ['var(--cream)', 'think   the total is rounded before tax'],
-  ['var(--grass)', 'tool    edit_file("cart.py")     +3 -1'],
-  ['var(--grass)', 'tool    run_tests()              all passed'],
-  ['var(--ochre)', 'done    opened a pull request for review'],
-]
+const STAGES = ['commit', 'tests', 'evals', 'build', 'canary', 'prod']
+const stageX = (i) => 60 + i * 120
 
-function Terminal() {
+// One change travelling from commit to production, lighting each gate as it passes.
+function Pipeline() {
   return (
     <Scene
       wide
-      viewBox="0 0 720 270"
-      title="A day in the loop"
-      text="An illustrative agent run."
-      label={`Illustrative agent run: ${TRACE.map(([, line]) => line).join('. ')}`}
+      viewBox="0 0 720 190"
+      title="From commit to production"
+      text="Tests, evals and a canary stand between a change and its users."
+      label={`A release pipeline: ${STAGES.join(', then ')}.`}
     >
-      <rect x="2" y="2" width="716" height="266" rx="8" fill="var(--night)" stroke="var(--cream)" strokeWidth="3" />
-      <circle cx="24" cy="22" r="7" fill="var(--terracotta)" />
-      <circle cx="46" cy="22" r="7" fill="var(--ochre)" />
-      <circle cx="68" cy="22" r="7" fill="var(--grass)" />
-      <path d="M2 42H718" stroke="var(--cream)" strokeWidth="2" opacity=".4" />
-      {TRACE.map(([fill, line], i) => (
-        <text key={line} className="sv-type" style={{ animationDelay: `${i * 1.1}s`, fill }} x="22" y={70 + i * 26} xmlSpace="preserve">
-          {line}
-        </text>
+      <path className="sv-flow" d={`M${stageX(0)} 62H${stageX(5)}`} stroke="var(--cream)" strokeWidth="2" opacity=".45" />
+      {STAGES.map((name, i) => (
+        <g key={name}>
+          <rect
+            className="sv-stage"
+            style={{ animationDelay: `${i * 1.4 - 7}s` }}
+            x={stageX(i) - 24}
+            y="38"
+            width="48"
+            height="48"
+            rx="6"
+            stroke="var(--cream)"
+            strokeWidth="2.5"
+          />
+          <text className="sv-light" x={stageX(i)} y="112" textAnchor="middle">
+            {name}
+          </text>
+          {Array.from({ length: 12 }, (_, c) => (
+            <rect
+              key={c}
+              className="sv-cell"
+              style={{ animationDelay: `${i * 1.4 + c * 0.07 - 7}s` }}
+              x={stageX(i) - 22 + (c % 4) * 12}
+              y={130 + Math.floor(c / 4) * 12}
+              width="8"
+              height="8"
+              fill="var(--grass)"
+            />
+          ))}
+        </g>
       ))}
-      <rect className="sv-caret" x="22" y="255" width="10" height="3" fill="var(--cream)" />
+      <Packet d={`M${stageX(0)} 62H${stageX(5)}`} dur={7} r={8} square />
     </Scene>
   )
 }
@@ -226,7 +233,7 @@ export default function TechScenes() {
           <Agent />
           <System />
           <Model />
-          <Terminal />
+          <Pipeline />
         </div>
       </div>
     </section>

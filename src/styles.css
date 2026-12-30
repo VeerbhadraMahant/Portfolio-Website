@@ -1504,31 +1504,31 @@ footer[id] {
 .scene h3 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--ochre); }
 .scene text { font: 700 14px var(--font); fill: var(--ink); }
 .scene .sv-light { fill: var(--cream); }
-.scene-wide text { font: 600 16px ui-monospace, Consolas, monospace; white-space: pre; }
+.scene text.sv-mono { font: 600 11px ui-monospace, Consolas, monospace; fill: var(--cream); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sv-spin { transform-origin: 180px 130px; animation: sv-spin 14s linear infinite; }
+  .sv-reveal { transform-box: fill-box; transform-origin: left; animation: sv-reveal 6s linear infinite; }
+  .sv-head { animation: sv-head 6s linear infinite; }
+  .sv-stage { animation: sv-stage 7s linear infinite; }
+  .sv-cell { animation: sv-cell 7s linear infinite; }
   .sv-flow { stroke-dasharray: 6 8; animation: sv-flow 0.9s linear infinite; }
   .sv-blink { animation: sv-blink 2.4s steps(1) infinite; }
-  .sv-bob { animation: sv-bob 3s ease-in-out infinite alternate; }
-  .sv-look { animation: sv-look 4s ease-in-out infinite; }
   .sv-load { transform-box: fill-box; transform-origin: left; animation: sv-load 2.1s ease-in-out infinite alternate; }
   .sv-draw { stroke-dasharray: 1; animation: sv-draw 4s ease-out infinite; }
   .sv-synapse { animation: sv-synapse 2s linear infinite; }
   .sv-fire { animation: sv-fire 2s ease-in-out infinite; }
   .sv-score { transform-box: fill-box; transform-origin: left; animation: sv-load 3.4s cubic-bezier(0.7, 0, 0.3, 1) infinite alternate; }
-  .sv-type { clip-path: inset(0 0 0 0); animation: sv-type 11s steps(44) infinite backwards; }
-  .sv-caret { animation: sv-blink 1s steps(1) infinite; }
 }
 .sv-synapse { fill: none; stroke: var(--ochre); stroke-width: 1.5; stroke-dasharray: 0.22 0.78; opacity: 0.55; }
 .sv-fire { fill: var(--teal); }
-@keyframes sv-spin { to { rotate: 360deg; } }
+.sv-stage { fill: var(--teal); }
+@keyframes sv-reveal { from { scale: 0 1; } }
+@keyframes sv-head { to { translate: 232px 0; } }
+@keyframes sv-stage { 0%, 16% { fill: var(--orange); } 24%, 100% { fill: var(--night); } }
+@keyframes sv-cell { 0%, 40% { opacity: 1; } 55%, 100% { opacity: 0.18; } }
 @keyframes sv-flow { to { stroke-dashoffset: -14; } }
 @keyframes sv-blink { 50% { opacity: 0.45; } }
-@keyframes sv-bob { to { translate: 0 -8px; } }
-@keyframes sv-look { 0%, 100% { translate: -3px 0; } 45% { translate: 3px 0; } 70% { translate: 0 3px; } }
 @keyframes sv-load { from { scale: 0.2 1; } }
 @keyframes sv-draw { from { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
 @keyframes sv-synapse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes sv-fire { 0%, 100% { fill: var(--teal); } 25% { fill: var(--orange); } }
-@keyframes sv-type { 0% { clip-path: inset(0 100% 0 0); } 8%, 92% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
