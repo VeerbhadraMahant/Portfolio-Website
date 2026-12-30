@@ -187,16 +187,3 @@ export function Seam({ kind }) {
     </div>
   )
 }
-
-// The stack circling the portrait.
-export function Orbit({ words }) {
-  return (
-    <div className="orbit" data-anim aria-hidden="true">
-      {words.map((w, i) => (
-        <span key={w} className="orbit-arm" style={later((i / words.length) * 24)}>
-          <span className="orbit-chip">{w}</span>
-        </span>
-      ))}
-    </div>
-  )
-}

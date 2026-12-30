@@ -23,7 +23,7 @@ import Koi from './components/Koi.jsx'
 import TechScenes from './components/TechScenes.jsx'
 import SiteMotion from './motion/SiteMotion.jsx'
 import useGitHub from './useGitHub.js'
-import { MergeArt, MiniArt, Orbit, ProjectArt, Seam } from './motion/Art.jsx'
+import { MergeArt, MiniArt, ProjectArt, Seam } from './motion/Art.jsx'
 
 const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
 const PatternWaves = lazy(() => import('./components/backgrounds/PatternWaves/PatternWaves.jsx'))
@@ -185,7 +185,6 @@ function HeroPortrait() {
         />
       </button>
       <Shape kind="circle" className="portrait-shape portrait-sun" />
-      <Orbit words={['agents', 'APIs', 'models', 'tests']} />
     </figure>
   )
 }
