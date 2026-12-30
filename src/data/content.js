@@ -121,6 +121,12 @@ export const openSource = [
     url: 'https://github.com/infiniflow/ragflow/pull/24386',
   },
   {
+    repo: 'RAGFlow',
+    number: 24384,
+    what: 'Rejoined words hyphenated on consecutive PDF lines, without joining across columns.',
+    url: 'https://github.com/infiniflow/ragflow/pull/24384',
+  },
+  {
     repo: 'ChurchCRM',
     number: 13344,
     what: 'Plain-text API keys became SHA-256 hashes, and existing keys kept working.',
