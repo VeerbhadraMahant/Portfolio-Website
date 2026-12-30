@@ -1489,7 +1489,7 @@ footer[id] {
 @media (max-width: 700px) { .gh-panel text { font-size: 26px; } }
 
 /* One window-sized canvas, scaled up so the koi keeps hard pixel edges. */
-.koi { position: fixed; z-index: 5; inset: 0; width: 100vw; height: 100vh; image-rendering: pixelated; pointer-events: none; }
+.koi { position: fixed; z-index: 5; top: 0; left: 0; image-rendering: pixelated; pointer-events: none; }
 .koi-toggle { position: fixed; z-index: 6; left: 0.75rem; bottom: 0.75rem; padding: 0.4rem 0.8rem; font: 600 0.85rem var(--font); background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
 
 /* Animated scenes: paused until on screen, still for reduced motion. */
@@ -1501,14 +1501,15 @@ footer[id] {
 .scene svg { display: block; width: 100%; height: auto; }
 .scene figcaption { margin-top: 0.75rem; }
 .scene-wide { overflow-x: auto; }
+.scene-pause { margin-top: 1rem; }
 .scene-wide svg { min-width: 34rem; }
 .scene h3 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--ochre); }
 .scene text { font: 700 14px var(--font); fill: var(--ink); }
 .scene .sv-light { fill: var(--cream); }
 .scene-wide text { font: 600 16px ui-monospace, Consolas, monospace; white-space: pre; }
 
-.scene * { animation-play-state: paused; }
-.scene.playing * { animation-play-state: running; }
+/* :not() outranks the animation shorthands below, which would otherwise set them running again. */
+.scene:not(.playing) * { animation-play-state: paused; }
 @media (prefers-reduced-motion: no-preference) {
   .sv-spin { transform-origin: 180px 130px; animation: sv-spin 14s linear infinite; }
   .sv-flow { stroke-dasharray: 6 8; animation: sv-flow 0.9s linear infinite; }
@@ -1534,4 +1535,4 @@ footer[id] {
 @keyframes sv-draw { from { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
 @keyframes sv-synapse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes sv-fire { 0%, 100% { fill: var(--teal); } 25% { fill: var(--orange); } }
-@keyframes sv-type { 0% { clip-path: inset(0 100% 0 0); } 8%, 92% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+@keyframes sv-type { 0% { clip-path: inset(0 100% 0 0); } 8%, 92% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }

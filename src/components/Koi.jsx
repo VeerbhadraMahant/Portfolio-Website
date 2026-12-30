@@ -101,6 +101,9 @@ export default function Koi() {
     const size = () => {
       canvas.width = Math.ceil(innerWidth / PX)
       canvas.height = Math.ceil(innerHeight / PX)
+      // Sized from the bitmap, not vh, so a phone's address bar cannot stretch it away from the finger.
+      canvas.style.width = `${canvas.width * PX}px`
+      canvas.style.height = `${canvas.height * PX}px`
     }
     const chase = (e) => {
       target.x = e.clientX / PX
