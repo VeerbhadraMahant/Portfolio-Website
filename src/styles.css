@@ -109,6 +109,7 @@ a {
 .hero :focus-visible,
 .skills :focus-visible,
 .contact :focus-visible,
+.tile-wide :focus-visible,
 .ticker :focus-visible {
   outline-color: var(--cream);
 }
@@ -1442,3 +1443,92 @@ footer[id] {
     display: none;
   }
 }
+
+/* Extra builds and open source */
+/* The grain overlay needs a positioned parent. */
+.craft, .github, .open-source { position: relative; }
+.sub-title { margin: 3rem 0 1.25rem; font-size: 1.6rem; }
+.tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tile { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; background: var(--sand-2); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
+.tile h3, .tile h4 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.tile .chips { margin-top: auto; }
+.tile-wide { grid-column: 1 / -1; background: var(--night); color: var(--cream); }
+.tile-wide h3 { font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--ochre); }
+
+/* GitHub */
+.github { background: var(--cobalt); color: var(--cream); }
+.gh-stats { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-block: 2rem 1.5rem; }
+.gh-stats li { display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 3px solid var(--cream); border-radius: 4px; }
+.gh-stats strong { font-size: 2.5rem; line-height: 1.1; color: var(--ochre); }
+.gh-panel { margin: 0 0 1.25rem; padding: 1.25rem; min-width: 0; background: var(--sand); color: var(--ink); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
+.gh-panel h3 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.gh-panel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.gh-panel svg { display: block; width: 100%; height: auto; }
+.gh-panel text { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.gh-scroll { overflow-x: auto; }
+.gh-map { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-auto-columns: minmax(10px, 1fr); gap: 3px; min-width: 44rem; }
+.gh-day { aspect-ratio: 1; background: var(--sand-2); }
+.gh-l1 { background: var(--orange); border-radius: 50%; }
+.gh-l2 { background: var(--terracotta); }
+.gh-l3 { background: var(--teal); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.gh-l4 { background: var(--cobalt); border-radius: 50%; }
+.gh-line { fill: none; stroke: var(--cobalt); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.gh-area { fill: var(--cobalt); opacity: 0.16; }
+.gh-dot { fill: var(--cobalt); stroke: var(--sand); stroke-width: 1.5; }
+.gh-two { display: grid; gap: 0 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.gh-langs li { display: grid; grid-template-columns: 1fr auto; padding-block: 0.3rem; font-weight: 600; }
+.gh-bar { grid-column: 1 / -1; height: 0.6rem; background: var(--terracotta); }
+.gh-merged li { display: flex; flex-direction: column; padding-block: 0.4rem; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.gh-merged a { font-weight: 800; }
+.gh-merged span { font-size: 0.95rem; color: var(--muted); }
+
+@media (min-width: 700px) { .gh-stats { grid-template-columns: repeat(3, 1fr); } }
+.open-source .tiles { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.open-source .tile:last-child { grid-column: 1 / -1; }
+
+@media (max-width: 700px) { .gh-panel text { font-size: 26px; } }
+
+/* One window-sized canvas, scaled up so the koi keeps hard pixel edges. */
+.koi { position: fixed; z-index: 5; top: 0; left: 0; image-rendering: pixelated; pointer-events: none; }
+
+/* Animated scenes: paused until on screen, still for reduced motion. */
+.craft { background: var(--night); color: var(--cream); }
+.scenes { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .scenes { grid-template-columns: repeat(3, 1fr); } }
+.scene { display: flex; flex-direction: column; margin: 0; padding: 1rem; border: 3px solid var(--cream); border-radius: 6px; background: color-mix(in srgb, var(--cobalt) 45%, var(--night)); }
+.scene-wide { grid-column: 1 / -1; background: var(--night); }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene figcaption { margin-top: 0.75rem; }
+.scene-wide { overflow-x: auto; }
+.scene-wide svg { min-width: 34rem; }
+.scene h3 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--ochre); }
+.scene text { font: 700 14px var(--font); fill: var(--ink); }
+.scene .sv-light { fill: var(--cream); }
+.scene text.sv-mono { font: 600 11px ui-monospace, Consolas, monospace; fill: var(--cream); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-reveal { transform-box: fill-box; transform-origin: left; animation: sv-reveal 6s linear infinite; }
+  .sv-head { animation: sv-head 6s linear infinite; }
+  .sv-stage { animation: sv-stage 7s linear infinite; }
+  .sv-cell { animation: sv-cell 7s linear infinite; }
+  .sv-flow { stroke-dasharray: 6 8; animation: sv-flow 0.9s linear infinite; }
+  .sv-blink { animation: sv-blink 2.4s steps(1) infinite; }
+  .sv-load { transform-box: fill-box; transform-origin: left; animation: sv-load 2.1s ease-in-out infinite alternate; }
+  .sv-draw { stroke-dasharray: 1; animation: sv-draw 4s ease-out infinite; }
+  .sv-synapse { animation: sv-synapse 2s linear infinite; }
+  .sv-fire { animation: sv-fire 2s ease-in-out infinite; }
+  .sv-score { transform-box: fill-box; transform-origin: left; animation: sv-load 3.4s cubic-bezier(0.7, 0, 0.3, 1) infinite alternate; }
+}
+.sv-synapse { fill: none; stroke: var(--ochre); stroke-width: 1.5; stroke-dasharray: 0.22 0.78; opacity: 0.55; }
+.sv-fire { fill: var(--teal); }
+.sv-stage { fill: var(--teal); }
+@keyframes sv-reveal { from { scale: 0 1; } }
+@keyframes sv-head { to { translate: 232px 0; } }
+@keyframes sv-stage { 0%, 16% { fill: var(--orange); } 24%, 100% { fill: var(--night); } }
+@keyframes sv-cell { 0%, 40% { opacity: 1; } 55%, 100% { opacity: 0.18; } }
+@keyframes sv-flow { to { stroke-dashoffset: -14; } }
+@keyframes sv-blink { 50% { opacity: 0.45; } }
+@keyframes sv-load { from { scale: 0.2 1; } }
+@keyframes sv-draw { from { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes sv-synapse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sv-fire { 0%, 100% { fill: var(--teal); } 25% { fill: var(--orange); } }

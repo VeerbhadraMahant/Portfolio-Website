@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test src/agentPage.test.js",
+    "test": "node --test src/agentPage.test.js src/components/koiMotion.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

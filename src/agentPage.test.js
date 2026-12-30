@@ -4,7 +4,7 @@ import * as content from './data/content.js'
 import { renderAgentPage } from './agentPage.js'
 
 const strings = (v, key) =>
-  key === 'id' ? [] : typeof v === 'string' ? [v] : Object.entries(v).flatMap(([k, x]) => strings(x, k))
+  key === 'id' || typeof v === 'number' ? [] : typeof v === 'string' ? [v] : Object.entries(v).flatMap(([k, x]) => strings(x, k))
 
 test('the agent page contains every fact in content.js', () => {
   const html = renderAgentPage(content)

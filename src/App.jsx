@@ -2,6 +2,8 @@ import { lazy, useEffect, useRef, useState } from 'react'
 import {
   person,
   projects,
+  moreProjects,
+  openSource,
   experience,
   leadership,
   recognition,
@@ -16,6 +18,11 @@ import crown640 from './assets/illustrations/crown-640.webp'
 import glasses from './assets/illustrations/glasses.webp'
 import glasses640 from './assets/illustrations/glasses-640.webp'
 import SectionBg from './components/SectionBg.jsx'
+import GitHub from './components/GitHub.jsx'
+import Koi from './components/Koi.jsx'
+import TechScenes from './components/TechScenes.jsx'
+import SiteMotion from './motion/SiteMotion.jsx'
+import { MergeArt, MiniArt, Orbit, ProjectArt, Seam } from './motion/Art.jsx'
 
 const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
 const PatternWaves = lazy(() => import('./components/backgrounds/PatternWaves/PatternWaves.jsx'))
@@ -177,6 +184,7 @@ function HeroPortrait() {
         />
       </button>
       <Shape kind="circle" className="portrait-shape portrait-sun" />
+      <Orbit words={['agents', 'APIs', 'models', 'tests']} />
     </figure>
   )
 }
@@ -330,7 +338,7 @@ function Work() {
         <h2 id="work-h" className="title">
           Selected work
         </h2>
-        <p className="intro">Four projects. Open a card to see how each one works.</p>
+        <p className="intro">Open a card to see how each one works. More builds follow.</p>
         <ul className="cards">
           {projects.map((p, i) => (
             <li key={p.id} className="card" style={{ '--block': CARDS[i % 4] }}>
@@ -340,6 +348,7 @@ function Work() {
                 <p className="card-headline">{p.headline}</p>
                 <p className="card-sub">{p.subtitle}</p>
                 <p className="card-result">{p.result}</p>
+                <ProjectArt id={p.id} />
                 <details>
                   <summary>How it works</summary>
                   <div className="details-body">
@@ -359,6 +368,52 @@ function Work() {
                   View on GitHub
                 </a>
               </article>
+            </li>
+          ))}
+        </ul>
+        <h3 className="sub-title">More builds</h3>
+        <ul className="tiles">
+          {moreProjects.map((p) => (
+            <li key={p.name} className="tile">
+              <MiniArt name={p.name} />
+              <h4>
+                <a href={p.repo} target="_blank" rel="noreferrer">
+                  {p.name}
+                </a>
+              </h4>
+              <p className="muted">{p.subtitle}</p>
+              <p>{p.result}</p>
+              <ul className="chips" aria-label={`${p.name} stack`}>
+                {p.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function OpenSource() {
+  return (
+    <section className="section open-source" id="open-source" aria-labelledby="oss-h">
+      <div className="wrap">
+        <h2 id="oss-h" className="title">
+          Open source
+        </h2>
+        <p className="intro">Fixes that other people agreed to keep.</p>
+        <ul className="tiles">
+          {openSource.map((o, i) => (
+            <li key={o.url} className={`tile${i === 0 ? ' tile-wide' : ''}`}>
+              <h3>
+                <a href={o.url} target="_blank" rel="noreferrer">
+                  {o.repo} #{o.number}
+                </a>
+              </h3>
+              <p>{o.what}</p>
+              <MergeArt delay={i * 0.5} />
             </li>
           ))}
         </ul>
@@ -642,12 +697,24 @@ export default function App() {
       <main>
         <Hero />
         <Ticker />
+        <Seam kind="circuit" />
+        <TechScenes />
+        <Seam kind="belt" />
         <Work />
+        <Seam kind="wave" />
+        <OpenSource />
+        <GitHub />
+        <Seam kind="bits" />
         <Experience />
+        <Seam kind="circuit" />
         <Recognition />
+        <Seam kind="belt" />
         <Skills />
+        <Seam kind="wave" />
       </main>
       <Contact />
+      <SiteMotion />
+      <Koi />
       <CursorLens />
     </>
   )
