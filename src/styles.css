@@ -1388,14 +1388,14 @@ footer[id] {
 }
 
 /* Review fixes */
-/* Keep the hero stars off the text column. */
+/* Keep the hero field faint behind the text column. */
 .hero .sec-bg {
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0, rgba(0, 0, 0, 0.35) 42%, #000 62%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 42%, #000 62%);
 }
 
 @media (max-width: 999px) {
   .hero .sec-bg {
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0, rgba(0, 0, 0, 0.35) 55%, #000 75%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.15) 55%, #000 75%);
   }
 }
 

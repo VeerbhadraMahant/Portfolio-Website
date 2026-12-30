@@ -601,7 +601,7 @@ const Antigravity = ({
       spin = s.rotation ? (spin + elapsed * s.rotation) % (2 * Math.PI) : 0;
 
       const drift = s.autoAnimate && !reduced;
-      const follow = s.interactive && pointer.inside;
+      const follow = s.interactive && pointer.inside && !reduced;
       const idleX = drift ? 0.15 * Math.sin(time * 0.83) + 0.052 * Math.sin(time * 1.57) : 0;
       const idleY = drift ? 0.14 * Math.sin(time * 1.08 + 0.6) + 0.052 * Math.sin(time * 1.87) : 0;
       const idleTime = Math.max(0, now - pointer.moved - 1100);
