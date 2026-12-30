@@ -400,7 +400,9 @@ function Work() {
 function OpenSource() {
   // One written-up fix on top, then whatever merged most recently.
   const { merged } = useGitHub()
-  const tiles = [openSource[0], ...merged.map((m) => ({ ...m, what: m.title }))]
+  // The big tile covers both RAGFlow fixes. Four more keeps the grid even and the tile count fixed.
+  const latest = merged.filter((m) => !/infiniflow\/ragflow\/pull\/2438[46]$/.test(m.url)).slice(0, 4)
+  const tiles = [openSource[0], ...latest.map((m) => ({ ...m, what: m.title }))]
   return (
     <section className="section open-source" id="open-source" aria-labelledby="oss-h">
       <div className="wrap">
