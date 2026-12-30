@@ -8,6 +8,7 @@ export const person = {
   email: 'veerbhadramahant59@gmail.com',
   site: 'veerbhadra-mahant.me',
   location: 'Pune, India',
+  seeking: 'Looking for opportunities',
   links: {
     github: 'https://github.com/VeerbhadraMahant',
     linkedin: 'https://www.linkedin.com/in/veerbhadramahant',

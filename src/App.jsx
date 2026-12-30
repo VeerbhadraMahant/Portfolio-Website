@@ -450,6 +450,18 @@ function Experience() {
             alt="Illustration of Veerbhadra standing on a college campus at dusk during a festival crowd"
           />
           <ul className="rows">
+          <li className="row seeking">
+            <p className="row-when">Next</p>
+            <div className="row-body">
+              <h3>
+                <svg className="seeking-arrow" viewBox="0 0 14 56" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+                  <path d="M7 0L14 13H0Z" />
+                  <rect x="5.5" y="12" width="3" height="44" />
+                </svg>
+                {person.seeking}
+              </h3>
+            </div>
+          </li>
           {roles.map((r, i) => (
             <li key={r.role} className="row">
               <p className="row-when">{r.when}</p>
