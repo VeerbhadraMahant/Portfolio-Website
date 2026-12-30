@@ -15,7 +15,7 @@ export default function Koi() {
           <img src={KOI} width="512" height="512" alt="" onError={() => setBroken(true)} />
         </div>
       )}
-      <button type="button" className="koi-toggle" aria-pressed={on} onClick={() => setOn((v) => !v)}>
+      <button type="button" className="koi-toggle" onClick={() => setOn((v) => !v)}>
         {on ? 'Rest the koi' : 'Release the koi'}
       </button>
     </>

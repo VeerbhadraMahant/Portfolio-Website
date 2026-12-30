@@ -7,13 +7,20 @@ const DAY = 'en-GB'
 const nice = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(DAY, { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const count = (n) => n.toLocaleString('en-US')
 
+// A file missing any field would blank the page, so keep the snapshot instead.
+const complete = (d) =>
+  Object.keys(snapshot).every((k) => typeof d?.[k] === typeof snapshot[k] && Array.isArray(d[k]) === Array.isArray(snapshot[k])) &&
+  Number.isFinite(d.streak.current) &&
+  d.calendar.length > 0 &&
+  d.perDay.length > 0
+
 function useGitHub() {
   const [data, setData] = useState(snapshot)
   useEffect(() => {
     const stop = new AbortController()
     fetch(LIVE, { signal: stop.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
-      .then((next) => next?.calendar?.length && next.perDay?.length && setData(next))
+      .then((next) => complete(next) && setData(next))
       .catch(() => {})
     return () => stop.abort()
   }, [])

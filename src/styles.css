@@ -109,6 +109,7 @@ a {
 .hero :focus-visible,
 .skills :focus-visible,
 .contact :focus-visible,
+.tile-wide :focus-visible,
 .ticker :focus-visible {
   outline-color: var(--cream);
 }
