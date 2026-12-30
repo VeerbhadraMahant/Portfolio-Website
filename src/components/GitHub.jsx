@@ -51,15 +51,19 @@ function Calendar({ days, total }) {
   )
 }
 
+// Drawn to the same measurements as the card on the GitHub profile (build.py, commits).
 function Line({ series }) {
-  const W = 860
-  const H = 200
-  const top = Math.max(1, ...series.map(([, n]) => n))
-  const step = W / series.length
-  const points = series.map(([, n], i) => [(i + 0.5) * step, H - 28 - ((H - 56) * n) / top])
+  const values = series.map(([, n]) => n)
+  const top = Math.max(1, ...values)
+  const total = values.reduce((sum, n) => sum + n, 0)
+  const base = 200
+  const step = 824 / series.length
+  const points = values.map((n, i) => [28 + (i + 0.5) * step, base - (170 * n) / top])
   const path = `M${points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L')}`
-  const total = series.reduce((sum, [, n]) => sum + n, 0)
-  const peak = series.findIndex(([, n]) => n === top)
+  const scroller = useRef(null)
+  useEffect(() => {
+    scroller.current.scrollLeft = scroller.current.scrollWidth
+  }, [series])
   return (
     <figure className="gh-panel gh-wide" data-anim>
       <figcaption>
@@ -68,24 +72,45 @@ function Line({ series }) {
           {count(total)} in the last {series.length} days
         </span>
       </figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Commits per day for ${series.length} days, ${count(total)} in total, most ${top} on ${nice(series[peak][0])}.`}>
-        <path className="gh-area" d={`${path}L${points.at(-1)[0]} ${H - 28}L${points[0][0]} ${H - 28}Z`} />
-        <path className="gh-line" d={path} pathLength="1" />
-        {points.map(([x, y], i) => (
-          <circle key={series[i][0]} className="gh-dot" cx={x} cy={y} r="3">
-            <title>{`${series[i][1]} on ${nice(series[i][0])}`}</title>
-          </circle>
-        ))}
-        <text x={points[peak][0]} y={points[peak][1] - 10} textAnchor="middle">
-          {top}
-        </text>
-        <text x="0" y={H - 6}>
-          {nice(series[0][0])}
-        </text>
-        <text x={W} y={H - 6} textAnchor="end">
-          {nice(series.at(-1)[0])}
-        </text>
-      </svg>
+      <div ref={scroller} className="gh-scroll" tabIndex={0} role="region" aria-label="Commits graph, scrolls sideways">
+        <svg viewBox="0 0 880 242" role="img" aria-label={`Commits per day for ${series.length} days, ${count(total)} in total, most ${top} in a day.`}>
+          <path className="gh-area" d={`${path}L${points.at(-1)[0]} ${base}L${points[0][0]} ${base}Z`} />
+          <path className="gh-line" d={path} pathLength="1" />
+          {series.map(([iso, n], i) => {
+            const [x, y] = points[i]
+            const day = new Date(`${iso}T00:00:00Z`)
+            // Only peaks get a number, so numbers never sit on each other or the line.
+            const peak = n > Math.max(0, ...values.slice(Math.max(i - 3, 0), i)) && n >= Math.max(0, ...values.slice(i + 1, i + 4))
+            // The first month is skipped when the next one starts right beside it.
+            const month = day.getUTCDate() === 1 || (i === 0 && new Date(+day + 2 * 864e5).getUTCMonth() === day.getUTCMonth())
+            return (
+              <g key={iso}>
+                {(series.length - 1 - i) % 5 === 0 && (
+                  <text className="gh-tick" x={x} y={base + 18} textAnchor="middle">
+                    {day.getUTCDate()}
+                  </text>
+                )}
+                {month && (
+                  <text className="gh-month" x={x - step / 2 + 3} y={base + 36}>
+                    {day.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' })}
+                  </text>
+                )}
+                {n > 0 && (
+                  <circle className={`gh-dot${n === top ? ' gh-top' : ''}`} cx={x} cy={y} r="3">
+                    <title>{`${n} on ${nice(iso)}`}</title>
+                  </circle>
+                )}
+                {peak && (
+                  <text x={x} y={y - 10} textAnchor="middle">
+                    {n}
+                  </text>
+                )}
+              </g>
+            )
+          })}
+          <rect x="28" y={base} width="824" height="3" fill="var(--ink)" />
+        </svg>
+      </div>
     </figure>
   )
 }

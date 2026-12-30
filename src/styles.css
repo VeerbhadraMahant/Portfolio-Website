@@ -1486,7 +1486,10 @@ footer[id] {
 .open-source .tiles { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
 .open-source .tile:last-child { grid-column: 1 / -1; }
 
-@media (max-width: 700px) { .gh-panel text { font-size: 26px; } }
+.gh-wide .gh-scroll svg { min-width: 40rem; }
+.gh-panel text.gh-tick { font-size: 11px; }
+.gh-panel text.gh-month { font-size: 12px; opacity: 0.75; }
+.gh-dot.gh-top { fill: var(--terracotta); }
 
 /* One window-sized canvas, scaled up so the koi keeps hard pixel edges. */
 .koi { position: fixed; z-index: 5; top: 0; left: 0; image-rendering: pixelated; pointer-events: none; }
