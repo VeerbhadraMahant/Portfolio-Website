@@ -25,7 +25,7 @@ import SiteMotion from './motion/SiteMotion.jsx'
 import useGitHub from './useGitHub.js'
 import { MergeArt, MiniArt, ProjectArt, Seam } from './motion/Art.jsx'
 
-const Antigravity = lazy(() => import('./components/backgrounds/Antigravity/Antigravity.jsx'))
+const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
 const PatternWaves = lazy(() => import('./components/backgrounds/PatternWaves/PatternWaves.jsx'))
 const LineWaves = lazy(() => import('./components/backgrounds/LineWaves/LineWaves.jsx'))
 const GradientASCII = lazy(() => import('./components/backgrounds/GradientASCII/GradientASCII.jsx'))
@@ -264,15 +264,17 @@ function Hero() {
   return (
     <section className="hero has-bg" id="top" ref={ref}>
       <SectionBg
-        as={Antigravity}
-        colors={[PAL.cream, PAL.ochre, PAL.orange]}
-        colorMode="flow"
-        count={1000}
-        magnetRadius={18}
-        ringRadius={16}
-        particleSize={1}
-        autoAnimate
-        clickRipple
+        as={Particles}
+        moveParticlesOnHover={false}
+        clickBurst={false}
+        hoverEffect="none"
+        glow={0}
+        twinkle={0}
+        particleColors={[PAL.cream, PAL.ochre, PAL.orange]}
+        particleCount={90}
+        particleBaseSize={300}
+        speed={0.05}
+        opacity={1}
       />
       <div className="wrap hero-grid">
         <div className="hero-body">
