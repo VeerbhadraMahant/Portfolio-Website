@@ -271,7 +271,7 @@ function Hero() {
         glow={0}
         twinkle={0}
         particleColors={[PAL.cream, PAL.ochre, PAL.orange]}
-        particleCount={90}
+        particleCount={700}
         particleBaseSize={300}
         speed={0.05}
         opacity={1}
