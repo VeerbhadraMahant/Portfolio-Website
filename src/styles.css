@@ -1474,7 +1474,7 @@ footer[id] {
 .gh-l4 { background: var(--cobalt); border-radius: 50%; }
 .gh-line { fill: none; stroke: var(--cobalt); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .gh-area { fill: var(--cobalt); opacity: 0.16; }
-.gh-dot { fill: var(--cobalt); stroke: var(--sand); stroke-width: 1.5; }
+.gh-dot { fill: var(--cobalt); stroke: var(--sand); stroke-width: 2; }
 .gh-two { display: grid; gap: 0 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .gh-langs li { display: grid; grid-template-columns: 1fr auto; padding-block: 0.3rem; font-weight: 600; }
 .gh-bar { grid-column: 1 / -1; height: 0.6rem; background: var(--terracotta); }
@@ -1486,7 +1486,8 @@ footer[id] {
 .open-source .tiles { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
 .open-source .tile:last-child { grid-column: 1 / -1; }
 
-.gh-wide .gh-scroll svg { min-width: 40rem; }
+.gh-wide .gh-scroll svg { min-width: 55rem; }
+.gh-panel text.gh-peak { font-size: 12px; font-weight: 800; }
 .gh-panel text.gh-tick { font-size: 11px; }
 .gh-panel text.gh-month { font-size: 12px; opacity: 0.75; }
 .gh-dot.gh-top { fill: var(--terracotta); }

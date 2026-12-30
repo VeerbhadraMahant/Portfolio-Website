@@ -101,7 +101,7 @@ function Line({ series }) {
                   </circle>
                 )}
                 {peak && (
-                  <text x={x} y={y - 10} textAnchor="middle">
+                  <text className="gh-peak" x={x} y={y - 10} textAnchor="middle">
                     {n}
                   </text>
                 )}
