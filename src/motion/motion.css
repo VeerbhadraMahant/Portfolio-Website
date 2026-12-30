@@ -82,7 +82,8 @@
 @keyframes m-dot { from { opacity: 0; transform: scale(0.5); } }
 
 /* Seams */
-.seam { position: relative; height: 90px; overflow: hidden; background: var(--night); --art-ink: var(--cream); --art-pop: var(--ochre); }
+/* 6.25vw keeps the 1440x90 drawing whole on wide screens, where "slice" would cut its top and bottom. */
+.seam { position: relative; height: max(90px, 6.25vw); overflow: hidden; background: var(--night); --art-ink: var(--cream); --art-pop: var(--ochre); }
 .seam svg { display: block; width: 100%; height: 100%; }
 .seam-belt { background: var(--sand-2); --art-ink: var(--ink); --art-pop: var(--terracotta); }
 .seam-wave { background: var(--teal); }
