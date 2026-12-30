@@ -49,16 +49,12 @@
   .a-signal.s2 { animation-duration: 7s; animation-direction: reverse; }
   .a-bits { animation: m-bits 40s linear infinite; }
   .a-bits.r1 { animation-direction: reverse; animation-duration: 55s; }
-  .orbit-arm { animation: m-turn 24s linear infinite; }
-  .orbit-chip { animation: m-unturn 24s linear infinite; animation-delay: inherit; }
   .playing.gh-wave .gh-day { animation: m-pop 5s ease-in-out infinite; animation-delay: calc(var(--col) * 60ms); }
   .playing .gh-line { stroke-dasharray: 1; animation: m-once 2.4s cubic-bezier(0.77, 0, 0.175, 1) backwards; }
   .playing .gh-bar { transform-origin: left; animation: m-barin 900ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
   .gh-dot { transform-box: fill-box; transform-origin: center; }
   .playing .gh-dot { animation: m-dot 500ms ease-out 2.2s backwards; }
 }
-/* Without motion every orbit chip would sit on the same spot. */
-@media (prefers-reduced-motion: reduce) { .orbit { display: none; } }
 [data-anim]:not(.playing) *, [data-anim]:not(.playing) { animation-play-state: paused !important; }
 
 @keyframes m-wave { from { transform: scaleY(0.15); } }
@@ -70,7 +66,6 @@
 @keyframes m-draw { from { stroke-dashoffset: 1; } 65%, 100% { stroke-dashoffset: 0; } }
 @keyframes m-beat { 15% { transform: scale(1.25); } 30% { transform: scale(1); } }
 @keyframes m-turn { to { rotate: 360deg; } }
-@keyframes m-unturn { to { rotate: -360deg; } }
 @keyframes m-boat { from { rotate: -3deg; translate: 0 3px; } to { rotate: 3deg; translate: 0 -3px; } }
 @keyframes m-sea { to { translate: 60px 0; } }
 @keyframes m-track { to { translate: 34px 0; } }
@@ -99,14 +94,6 @@
 .a-bits { font: 700 18px ui-monospace, Consolas, monospace; fill: var(--grass); white-space: pre; }
 .a-bits.r1 { fill: var(--ochre); }
 .a-bits.r2 { fill: var(--cream); opacity: 0.45; }
-
-/* Orbiting chips */
-.portrait { position: relative; }
-/* The rotating orbit boxes would otherwise widen the page on phones. */
-.hero { overflow: clip; }
-.orbit { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.orbit-arm { position: absolute; inset: -4%; }
-.orbit-chip { position: absolute; top: 50%; left: 0; translate: -50% -50%; padding: 0.15rem 0.6rem; font-size: 0.8rem; font-weight: 700; white-space: nowrap; background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; }
 
 /* Spotlight that follows the pointer over a card */
 @media (hover: hover) and (pointer: fine) {
