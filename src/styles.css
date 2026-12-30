@@ -1466,6 +1466,9 @@ footer[id] {
 .gh-panel svg { display: block; width: 100%; height: auto; }
 .gh-panel text { fill: var(--ink); font-size: 13px; font-weight: 600; }
 .gh-scroll { overflow-x: auto; }
+/* These still scroll by swipe, trackpad and arrow keys, but never show a bar. */
+.gh-scroll, .scene-wide { scrollbar-width: none; }
+.gh-scroll::-webkit-scrollbar, .scene-wide::-webkit-scrollbar { display: none; }
 .gh-map { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-auto-columns: minmax(10px, 1fr); gap: 3px; min-width: 44rem; }
 .gh-day { aspect-ratio: 1; background: var(--sand-2); }
 .gh-l1 { background: var(--orange); border-radius: 50%; }
@@ -1486,7 +1489,8 @@ footer[id] {
 .open-source .tiles { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
 .open-source .tile:last-child { grid-column: 1 / -1; }
 
-.gh-wide .gh-scroll svg { min-width: 55rem; }
+/* Only phones need the graph wider than its card, to keep the dates readable. */
+@media (max-width: 700px) { .gh-wide .gh-scroll svg { min-width: 55rem; } }
 .gh-panel text.gh-peak { font-size: 12px; font-weight: 800; }
 .gh-panel text.gh-tick { font-size: 11px; }
 .gh-panel text.gh-month { font-size: 12px; opacity: 0.75; }
