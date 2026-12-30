@@ -1442,3 +1442,58 @@ footer[id] {
     display: none;
   }
 }
+
+/* Extra builds and open source */
+.sub-title { margin: 3rem 0 1.25rem; font-size: 1.6rem; }
+.tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.tile { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; background: var(--sand-2); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
+.tile h3, .tile h4 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+.tile .chips { margin-top: auto; }
+.tile-wide { grid-column: 1 / -1; background: var(--night); color: var(--cream); }
+.tile-wide h3 { font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--ochre); }
+
+/* GitHub */
+.github { background: var(--cobalt); color: var(--cream); }
+.gh-stats { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-block: 2rem 1.5rem; }
+.gh-stats li { display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 3px solid var(--cream); border-radius: 4px; }
+.gh-stats strong { font-size: 2.5rem; line-height: 1.1; color: var(--ochre); }
+.gh-panel { margin: 0 0 1.25rem; padding: 1.25rem; min-width: 0; background: var(--sand); color: var(--ink); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
+.gh-panel h3 { margin: 0 0 0.75rem; font-size: 1.35rem; }
+.gh-panel figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.gh-panel svg { display: block; width: 100%; height: auto; }
+.gh-panel text { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.gh-scroll { overflow-x: auto; }
+.gh-map { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-auto-columns: minmax(10px, 1fr); gap: 3px; min-width: 44rem; }
+.gh-day { aspect-ratio: 1; background: var(--sand-2); }
+.gh-l1 { background: var(--orange); border-radius: 50%; }
+.gh-l2 { background: var(--terracotta); }
+.gh-l3 { background: var(--teal); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.gh-l4 { background: var(--cobalt); border-radius: 50%; }
+.gh-line { fill: none; stroke: var(--cobalt); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.gh-area { fill: var(--cobalt); opacity: 0.16; }
+.gh-dot { fill: var(--cobalt); stroke: var(--sand); stroke-width: 1.5; }
+.gh-two { display: grid; gap: 0 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.gh-langs li { display: grid; grid-template-columns: 1fr auto; padding-block: 0.3rem; font-weight: 600; }
+.gh-bar { grid-column: 1 / -1; height: 0.6rem; background: var(--terracotta); }
+.gh-merged li { display: flex; flex-direction: column; padding-block: 0.4rem; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.gh-merged a { font-weight: 800; }
+.gh-merged span { font-size: 0.95rem; color: var(--muted); }
+
+@media (min-width: 700px) { .gh-stats { grid-template-columns: repeat(3, 1fr); } }
+.open-source .tiles { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.open-source .tile:last-child { grid-column: 1 / -1; }
+
+@media (max-width: 700px) { .gh-panel text { font-size: 26px; } }
+
+/* The koi circles inside its own GIF; the box carries that circle around the window. */
+.koi { position: fixed; z-index: 5; top: 0; left: 0; width: clamp(11rem, 24vw, 22rem); pointer-events: none; animation: koi-roam 90s ease-in-out infinite alternate; }
+.koi img { display: block; width: 100%; height: auto; }
+@keyframes koi-roam {
+  0% { translate: 2vw 55vh; }
+  20% { translate: 62vw 12vh; }
+  40% { translate: 30vw 40vh; }
+  60% { translate: 70vw 58vh; }
+  80% { translate: 8vw 14vh; }
+  100% { translate: 48vw 50vh; }
+}
+.koi-toggle { position: fixed; z-index: 6; left: 0.75rem; bottom: 0.75rem; padding: 0.4rem 0.8rem; font: 600 0.85rem var(--font); background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }

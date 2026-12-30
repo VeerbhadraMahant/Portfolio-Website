@@ -6,7 +6,7 @@ const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`
 const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`
 const role = (r) => `<h3>${esc(r.role)}</h3><p>${esc(r.org)}. ${esc(r.when)}.</p>${list(r.points.map(esc))}`
 
-export function renderAgentPage({ person, projects, experience, leadership, recognition, skills, education }) {
+export function renderAgentPage({ person, projects, moreProjects, openSource, experience, leadership, recognition, skills, education }) {
   const origin = `https://${person.site}`
   return [
     `<h1>${esc(person.name.join(' '))}</h1><p>${esc(person.summary)}</p>`,
@@ -38,6 +38,20 @@ export function renderAgentPage({ person, projects, experience, leadership, reco
             ]),
         )
         .join(''),
+    ),
+    section(
+      'More builds',
+      moreProjects
+        .map(
+          (p) =>
+            `<h3>${esc(p.name)}: ${esc(p.subtitle)}</h3>` +
+            list([`Result: ${esc(p.result)}`, `Stack: ${esc(p.stack.join(', '))}`, `Code: ${link(p.repo)}`]),
+        )
+        .join(''),
+    ),
+    section(
+      'Open source',
+      list(openSource.map((o) => `${esc(o.repo)} pull request ${esc(String(o.number))}: ${esc(o.what)} ${link(o.url)}`)),
     ),
     section('Skills', list(skills.map((s) => `${esc(s.group)}: ${esc(s.items.join(', '))}`))),
     section(

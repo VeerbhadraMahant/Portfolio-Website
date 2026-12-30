@@ -1,4 +1,5 @@
-// Single source of truth: every claim below comes from the resume PDF, except the ML skills group (owner-supplied).
+// Single source of truth: claims come from the resume PDF. The ML and AI agent skills, open source work and more builds
+// are owner-supplied, from the GitHub profile.
 
 export const person = {
   name: ['Veerbhadra', 'Mahant'],
@@ -74,6 +75,83 @@ export const projects = [
   },
 ]
 
+export const moreProjects = [
+  {
+    name: 'Discern',
+    subtitle: 'Video question-answering agent',
+    result: 'Runs on an 8 GB laptop GPU. Code does the counting and timing, and the agent checks its own numbers.',
+    stack: ['PyTorch', 'Transformers', 'Qwen3-VL', 'YOLO-World', 'MLflow'],
+    repo: 'https://github.com/VeerbhadraMahant/Discern',
+  },
+  {
+    name: 'ICU Alarm Check',
+    subtitle: 'True or false alarm, from ECG and PPG',
+    result: '0.966 AUC on 4,542 alarms, after catching my own selection bias and rebuilding the evaluation.',
+    stack: ['Python', 'scikit-learn', 'XGBoost', 'PyTorch'],
+    repo: 'https://github.com/VeerbhadraMahant/ecg-ppg-pipeline',
+  },
+  {
+    name: 'Negotiated Memory',
+    subtitle: 'Chat assistant with memory you approve',
+    result: '135 tests on real pgvector. It asks before remembering anything sensitive.',
+    stack: ['FastAPI', 'pgvector', 'Next.js', 'Docker', 'GitHub Actions'],
+    repo: 'https://github.com/VeerbhadraMahant/memory-manager-IIIT-hc',
+  },
+  {
+    name: 'Entity Resolution',
+    subtitle: 'Amazon ML Challenge 2026',
+    result: 'Macro F0.5 of 0.963, up from 0.936, matching business records from three noisy sources.',
+    stack: ['Python', 'Pandas', 'LightGBM', 'XGBoost'],
+    repo: 'https://github.com/VeerbhadraMahant/AmazonML2026',
+  },
+  {
+    name: 'Drone Traffic',
+    subtitle: 'FlytBase hackathon',
+    result: '1.4M detections from 4K video, with broken tracks joined in metres rather than pixels.',
+    stack: ['YOLOv11', 'DuckDB', 'FastAPI'],
+    repo: 'https://github.com/VeerbhadraMahant/GeoTrafficModel',
+  },
+]
+
+export const openSource = [
+  {
+    repo: 'RAGFlow',
+    number: 24386,
+    what: 'Stopped reissued Airtable attachment links from reprocessing unchanged records.',
+    url: 'https://github.com/infiniflow/ragflow/pull/24386',
+  },
+  {
+    repo: 'ChurchCRM',
+    number: 13344,
+    what: 'Plain-text API keys became SHA-256 hashes, and existing keys kept working.',
+    url: 'https://github.com/ChurchCRM/CRM/pull/13344',
+  },
+  {
+    repo: 'ChurchCRM',
+    number: 13339,
+    what: 'Core admins now need finance access to open finance pages.',
+    url: 'https://github.com/ChurchCRM/CRM/pull/13339',
+  },
+  {
+    repo: 'NestNAS',
+    number: 88,
+    what: 'Fixed data races in Go tests and put the race detector in CI.',
+    url: 'https://github.com/Saransh-Jainbu/NestNAS/pull/88',
+  },
+  {
+    repo: 'AuralisOS',
+    number: 101,
+    what: 'Closed a path traversal in a script that runs as root.',
+    url: 'https://github.com/Swatikantamishra8/AuralisOS/pull/101',
+  },
+  {
+    repo: 'AI-dev-assistant',
+    number: 1853,
+    what: 'Merged two disagreeing dead-code checks into one that works.',
+    url: 'https://github.com/imDarshanGK/AI-dev-assistant/pull/1853',
+  },
+]
+
 export const experience = [
   {
     role: 'Software Developer Intern (two terms)',
@@ -146,6 +224,7 @@ export const recognition = [
 ]
 
 export const skills = [
+  { group: 'AI agents', items: ['Tool calling', 'RAG with pgvector', 'Agent evals', 'Gemini API', 'Ollama'] },
   { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'C++', 'Java', 'SQL'] },
   {
     group: 'Backend and data',
@@ -158,7 +237,7 @@ export const skills = [
   },
   {
     group: 'ML and computer vision',
-    items: ['PyTorch', 'Hugging Face', 'OpenCV', 'ONNX Runtime (INT8 quantization)', 'scikit-learn'],
+    items: ['PyTorch', 'Hugging Face', 'OpenCV', 'ONNX Runtime (INT8 quantization)', 'scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'statsmodels', 'MLflow', 'DuckDB'],
   },
 ]
 
