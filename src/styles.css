@@ -1445,6 +1445,8 @@ footer[id] {
 }
 
 /* Extra builds and open source */
+/* The grain overlay needs a positioned parent. */
+.craft, .github, .open-source { position: relative; }
 .sub-title { margin: 3rem 0 1.25rem; font-size: 1.6rem; }
 .tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .tile { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; background: var(--sand-2); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); }
@@ -1486,15 +1488,50 @@ footer[id] {
 
 @media (max-width: 700px) { .gh-panel text { font-size: 26px; } }
 
-/* The koi circles inside its own GIF; the box carries that circle around the window. */
-.koi { position: fixed; z-index: 5; top: 0; left: 0; width: clamp(11rem, 24vw, 22rem); pointer-events: none; animation: koi-roam 90s ease-in-out infinite alternate; }
-.koi img { display: block; width: 100%; height: auto; }
-@keyframes koi-roam {
-  0% { translate: 2vw 55vh; }
-  20% { translate: 62vw 12vh; }
-  40% { translate: 30vw 40vh; }
-  60% { translate: 70vw 58vh; }
-  80% { translate: 8vw 14vh; }
-  100% { translate: 48vw 50vh; }
-}
+/* One window-sized canvas, scaled up so the koi keeps hard pixel edges. */
+.koi { position: fixed; z-index: 5; inset: 0; width: 100vw; height: 100vh; image-rendering: pixelated; pointer-events: none; }
 .koi-toggle { position: fixed; z-index: 6; left: 0.75rem; bottom: 0.75rem; padding: 0.4rem 0.8rem; font: 600 0.85rem var(--font); background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
+
+/* Animated scenes: paused until on screen, still for reduced motion. */
+.craft { background: var(--night); color: var(--cream); }
+.scenes { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .scenes { grid-template-columns: repeat(3, 1fr); } }
+.scene { display: flex; flex-direction: column; margin: 0; padding: 1rem; border: 3px solid var(--cream); border-radius: 6px; background: color-mix(in srgb, var(--cobalt) 45%, var(--night)); }
+.scene-wide { grid-column: 1 / -1; background: var(--night); }
+.scene svg { display: block; width: 100%; height: auto; }
+.scene figcaption { margin-top: 0.75rem; }
+.scene-wide { overflow-x: auto; }
+.scene-wide svg { min-width: 34rem; }
+.scene h3 { margin: 0 0 0.25rem; font-size: 1.35rem; color: var(--ochre); }
+.scene text { font: 700 14px var(--font); fill: var(--ink); }
+.scene .sv-light { fill: var(--cream); }
+.scene-wide text { font: 600 16px ui-monospace, Consolas, monospace; white-space: pre; }
+
+.scene * { animation-play-state: paused; }
+.scene.playing * { animation-play-state: running; }
+@media (prefers-reduced-motion: no-preference) {
+  .sv-spin { transform-origin: 180px 130px; animation: sv-spin 14s linear infinite; }
+  .sv-flow { stroke-dasharray: 6 8; animation: sv-flow 0.9s linear infinite; }
+  .sv-blink { animation: sv-blink 2.4s steps(1) infinite; }
+  .sv-bob { animation: sv-bob 3s ease-in-out infinite alternate; }
+  .sv-look { animation: sv-look 4s ease-in-out infinite; }
+  .sv-load { transform-box: fill-box; transform-origin: left; animation: sv-load 2.1s ease-in-out infinite alternate; }
+  .sv-draw { stroke-dasharray: 1; animation: sv-draw 4s ease-out infinite; }
+  .sv-synapse { animation: sv-synapse 2s linear infinite; }
+  .sv-fire { animation: sv-fire 2s ease-in-out infinite; }
+  .sv-score { transform-box: fill-box; transform-origin: left; animation: sv-load 3.4s cubic-bezier(0.7, 0, 0.3, 1) infinite alternate; }
+  .sv-type { clip-path: inset(0 0 0 0); animation: sv-type 11s steps(44) infinite backwards; }
+  .sv-caret { animation: sv-blink 1s steps(1) infinite; }
+}
+.sv-synapse { fill: none; stroke: var(--ochre); stroke-width: 1.5; stroke-dasharray: 0.22 0.78; opacity: 0.55; }
+.sv-fire { fill: var(--teal); }
+@keyframes sv-spin { to { rotate: 360deg; } }
+@keyframes sv-flow { to { stroke-dashoffset: -14; } }
+@keyframes sv-blink { 50% { opacity: 0.45; } }
+@keyframes sv-bob { to { translate: 0 -8px; } }
+@keyframes sv-look { 0%, 100% { translate: -3px 0; } 45% { translate: 3px 0; } 70% { translate: 0 3px; } }
+@keyframes sv-load { from { scale: 0.2 1; } }
+@keyframes sv-draw { from { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes sv-synapse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sv-fire { 0%, 100% { fill: var(--teal); } 25% { fill: var(--orange); } }
+@keyframes sv-type { 0% { clip-path: inset(0 100% 0 0); } 8%, 92% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }

@@ -20,6 +20,7 @@ import glasses640 from './assets/illustrations/glasses-640.webp'
 import SectionBg from './components/SectionBg.jsx'
 import GitHub from './components/GitHub.jsx'
 import Koi from './components/Koi.jsx'
+import TechScenes from './components/TechScenes.jsx'
 
 const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
 const PatternWaves = lazy(() => import('./components/backgrounds/PatternWaves/PatternWaves.jsx'))
@@ -690,6 +691,7 @@ export default function App() {
       <main>
         <Hero />
         <Ticker />
+        <TechScenes />
         <Work />
         <OpenSource />
         <GitHub />
