@@ -22,6 +22,7 @@ import GitHub from './components/GitHub.jsx'
 import Koi from './components/Koi.jsx'
 import TechScenes from './components/TechScenes.jsx'
 import SiteMotion from './motion/SiteMotion.jsx'
+import useGitHub from './useGitHub.js'
 import { MergeArt, MiniArt, Orbit, ProjectArt, Seam } from './motion/Art.jsx'
 
 const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
@@ -397,6 +398,9 @@ function Work() {
 }
 
 function OpenSource() {
+  // One written-up fix on top, then whatever merged most recently.
+  const { merged } = useGitHub()
+  const tiles = [openSource[0], ...merged.map((m) => ({ ...m, what: m.title }))]
   return (
     <section className="section open-source" id="open-source" aria-labelledby="oss-h">
       <div className="wrap">
@@ -405,8 +409,9 @@ function OpenSource() {
         </h2>
         <p className="intro">Fixes that other people agreed to keep.</p>
         <ul className="tiles">
-          {openSource.map((o, i) => (
-            <li key={o.url} className={`tile${i === 0 ? ' tile-wide' : ''}`}>
+          {tiles.map((o, i) => (
+            // Keyed by place, so a live update reuses the tiles already being animated.
+            <li key={i} className={`tile${i === 0 ? ' tile-wide' : ''}`}>
               <h3>
                 <a href={o.url} target="_blank" rel="noreferrer">
                   {o.repo} #{o.number}

@@ -1,31 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
-import snapshot from '../data/github-snapshot.json'
+import { useEffect, useRef } from 'react'
+import useGitHub from '../useGitHub.js'
 
-// The profile repository rewrites this file every hour; the bundled snapshot covers a failed fetch.
-const LIVE = 'https://raw.githubusercontent.com/VeerbhadraMahant/VeerbhadraMahant/main/assets/github.json'
 const DAY = 'en-GB'
 const nice = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(DAY, { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const count = (n) => n.toLocaleString('en-US')
-
-// A file missing any field would blank the page, so keep the snapshot instead.
-const complete = (d) =>
-  Object.keys(snapshot).every((k) => typeof d?.[k] === typeof snapshot[k] && Array.isArray(d[k]) === Array.isArray(snapshot[k])) &&
-  Number.isFinite(d.streak.current) &&
-  d.calendar.length > 0 &&
-  d.perDay.length > 0
-
-function useGitHub() {
-  const [data, setData] = useState(snapshot)
-  useEffect(() => {
-    const stop = new AbortController()
-    fetch(LIVE, { signal: stop.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.status))))
-      .then((next) => complete(next) && setData(next))
-      .catch(() => {})
-    return () => stop.abort()
-  }, [])
-  return data
-}
 
 function Calendar({ days, total }) {
   // Pad the first week so Sunday sits on top, as on GitHub.
