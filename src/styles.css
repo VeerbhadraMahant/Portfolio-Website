@@ -963,6 +963,11 @@ footer[id] {
   letter-spacing: -0.02em;
 }
 
+/* The head of the line: it runs down from here into the first role. */
+.row.seeking { padding-bottom: 0; border-bottom: 0; }
+.row.seeking h3 { align-items: flex-start; }
+.seeking-arrow { flex: none; width: 0.8rem; height: 3.5rem; margin-bottom: -1.25rem; fill: var(--terracotta); }
+
 .marker {
   flex: none;
   width: 0.8rem;

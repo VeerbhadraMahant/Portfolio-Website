@@ -8,6 +8,7 @@ export const person = {
   email: 'veerbhadramahant59@gmail.com',
   site: 'veerbhadra-mahant.me',
   location: 'Pune, India',
+  seeking: 'Looking for opportunities',
   links: {
     github: 'https://github.com/VeerbhadraMahant',
     linkedin: 'https://www.linkedin.com/in/veerbhadramahant',
@@ -117,14 +118,8 @@ export const openSource = [
   {
     repo: 'RAGFlow',
     number: 24386,
-    what: 'Stopped reissued Airtable attachment links from reprocessing unchanged records.',
+    what: 'Stopped reissued Airtable attachment links from reprocessing unchanged records. Also merged: #24384, which rejoins words hyphenated across PDF lines.',
     url: 'https://github.com/infiniflow/ragflow/pull/24386',
-  },
-  {
-    repo: 'RAGFlow',
-    number: 24384,
-    what: 'Rejoined words hyphenated on consecutive PDF lines, without joining across columns.',
-    url: 'https://github.com/infiniflow/ragflow/pull/24384',
   },
   {
     repo: 'ChurchCRM',

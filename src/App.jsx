@@ -22,6 +22,7 @@ import GitHub from './components/GitHub.jsx'
 import Koi from './components/Koi.jsx'
 import TechScenes from './components/TechScenes.jsx'
 import SiteMotion from './motion/SiteMotion.jsx'
+import useGitHub from './useGitHub.js'
 import { MergeArt, MiniArt, Orbit, ProjectArt, Seam } from './motion/Art.jsx'
 
 const Particles = lazy(() => import('./components/backgrounds/Particles/Particles.jsx'))
@@ -397,6 +398,9 @@ function Work() {
 }
 
 function OpenSource() {
+  // One written-up fix on top, then whatever merged most recently.
+  const { merged } = useGitHub()
+  const tiles = [openSource[0], ...merged.map((m) => ({ ...m, what: m.title }))]
   return (
     <section className="section open-source" id="open-source" aria-labelledby="oss-h">
       <div className="wrap">
@@ -405,8 +409,9 @@ function OpenSource() {
         </h2>
         <p className="intro">Fixes that other people agreed to keep.</p>
         <ul className="tiles">
-          {openSource.map((o, i) => (
-            <li key={o.url} className={`tile${i === 0 ? ' tile-wide' : ''}`}>
+          {tiles.map((o, i) => (
+            // Keyed by place, so a live update reuses the tiles already being animated.
+            <li key={i} className={`tile${i === 0 ? ' tile-wide' : ''}`}>
               <h3>
                 <a href={o.url} target="_blank" rel="noreferrer">
                   {o.repo} #{o.number}
@@ -450,6 +455,18 @@ function Experience() {
             alt="Illustration of Veerbhadra standing on a college campus at dusk during a festival crowd"
           />
           <ul className="rows">
+          <li className="row seeking">
+            <p className="row-when">Next</p>
+            <div className="row-body">
+              <h3>
+                <svg className="seeking-arrow" viewBox="0 0 14 56" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+                  <path d="M7 0L14 13H0Z" />
+                  <rect x="5.5" y="12" width="3" height="44" />
+                </svg>
+                {person.seeking}
+              </h3>
+            </div>
+          </li>
           {roles.map((r, i) => (
             <li key={r.role} className="row">
               <p className="row-when">{r.when}</p>

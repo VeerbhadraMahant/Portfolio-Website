@@ -22,7 +22,7 @@ export function renderAgentPage({ person, projects, moreProjects, openSource, ex
         `Resume (PDF): ${link(origin + person.resume)}`,
       ]),
     ),
-    section('Experience', experience.map(role).join('')),
+    section('Experience', `<p>${esc(person.seeking)}.</p>` + experience.map(role).join('')),
     section(
       'Projects',
       projects
