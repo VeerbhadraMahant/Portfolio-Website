@@ -21,10 +21,12 @@ export function swim(koi, target, dt) {
   const far = Math.hypot(dx, dy)
   // Close to the target it cannot turn tightly enough to stop on it, so it circles, like a fish begging for food.
   const turn = wrap(Math.atan2(dy, dx) - koi.heading)
-  const limit = MAX_TURN * dt
+  // Like a fish with something behind it: brake, snap round, then dart.
+  const limit = (MAX_TURN + 2 * Math.max(0, -Math.cos(turn))) * dt
   koi.heading = wrap(koi.heading + Math.max(-limit, Math.min(limit, turn)))
-  const want = Math.max(38, Math.min(120, far * 1.1))
-  koi.speed += (want - koi.speed) * Math.min(1, dt * 2)
+  const cruise = Math.max(38, Math.min(120, far * 1.1))
+  const want = 38 + (cruise - 38) * Math.max(0, Math.cos(turn))
+  koi.speed += (want - koi.speed) * Math.min(1, dt * (want < koi.speed ? 7 : 2))
   koi.phase += dt * (4 + koi.speed * 0.08)
   head.x += Math.cos(koi.heading) * koi.speed * dt
   head.y += Math.sin(koi.heading) * koi.speed * dt

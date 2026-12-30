@@ -31,3 +31,15 @@ test('a point counts as touching only on the body', () => {
   assert.ok(!touches(koi, { x: 100, y: 130 }))
   assert.ok(!touches(koi, null))
 })
+
+test('getting behind a fast koi makes it turn tightly, not loop wide', () => {
+  const koi = makeKoi(0, 0)
+  koi.speed = 110
+  let widest = 0
+  for (let t = 0; t < 1.5; t += 1 / 60) {
+    swim(koi, { x: -100, y: 1 }, 1 / 60)
+    widest = Math.max(widest, Math.abs(koi.spine[0].y))
+  }
+  assert.ok(widest < 40, `swung ${widest.toFixed(0)} wide`)
+  assert.ok(Math.cos(koi.heading) < -0.9)
+})
